@@ -80,6 +80,7 @@
     <Compile Include="AppTelDataModel.cs" />
     <Compile Include="AppTelDataModelFileMngr.cs" />
     <Compile Include="Backuper.cs" />
+    <Compile Include="Classes\BackupFolder.cs" />
     <Compile Include="FolderFunctionHelper.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>

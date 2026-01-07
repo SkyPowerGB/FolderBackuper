@@ -41,6 +41,12 @@
             this.label2 = new System.Windows.Forms.Label();
             this.tbFolderPath = new System.Windows.Forms.TextBox();
             this.btnKopiraj = new System.Windows.Forms.Button();
+            this.lbBckpLocList = new System.Windows.Forms.ListBox();
+            this.removeBckpLocBtn = new System.Windows.Forms.Button();
+            this.addBckpLocBtn = new System.Windows.Forms.Button();
+            this.label4 = new System.Windows.Forms.Label();
+            this.OpenFolder1 = new System.Windows.Forms.Button();
+            this.OpenFolder2 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // lbFoldersList
@@ -53,7 +59,7 @@
             // 
             // tbBackupsPath
             // 
-            this.tbBackupsPath.Location = new System.Drawing.Point(15, 525);
+            this.tbBackupsPath.Location = new System.Drawing.Point(390, 46);
             this.tbBackupsPath.Name = "tbBackupsPath";
             this.tbBackupsPath.Size = new System.Drawing.Size(206, 20);
             this.tbBackupsPath.TabIndex = 2;
@@ -80,9 +86,9 @@
             // 
             // btnSelectBackupPath
             // 
-            this.btnSelectBackupPath.Location = new System.Drawing.Point(227, 525);
+            this.btnSelectBackupPath.Location = new System.Drawing.Point(602, 43);
             this.btnSelectBackupPath.Name = "btnSelectBackupPath";
-            this.btnSelectBackupPath.Size = new System.Drawing.Size(65, 20);
+            this.btnSelectBackupPath.Size = new System.Drawing.Size(65, 23);
             this.btnSelectBackupPath.TabIndex = 7;
             this.btnSelectBackupPath.Text = "odaberi";
             this.btnSelectBackupPath.UseVisualStyleBackColor = true;
@@ -110,7 +116,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(12, 509);
+            this.label3.Location = new System.Drawing.Point(387, 16);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(92, 13);
             this.label3.TabIndex = 11;
@@ -118,9 +124,9 @@
             // 
             // btnSettings
             // 
-            this.btnSettings.Location = new System.Drawing.Point(298, 6);
+            this.btnSettings.Location = new System.Drawing.Point(673, 439);
             this.btnSettings.Name = "btnSettings";
-            this.btnSettings.Size = new System.Drawing.Size(75, 23);
+            this.btnSettings.Size = new System.Drawing.Size(75, 83);
             this.btnSettings.TabIndex = 12;
             this.btnSettings.Text = "postavke";
             this.btnSettings.UseVisualStyleBackColor = true;
@@ -145,19 +151,83 @@
             // 
             // btnKopiraj
             // 
-            this.btnKopiraj.Location = new System.Drawing.Point(298, 132);
+            this.btnKopiraj.Location = new System.Drawing.Point(15, 439);
             this.btnKopiraj.Name = "btnKopiraj";
-            this.btnKopiraj.Size = new System.Drawing.Size(75, 23);
+            this.btnKopiraj.Size = new System.Drawing.Size(652, 83);
             this.btnKopiraj.TabIndex = 13;
-            this.btnKopiraj.Text = "Kopiraj";
+            this.btnKopiraj.Text = "Napravi kopiju Sad ->";
             this.btnKopiraj.UseVisualStyleBackColor = true;
             this.btnKopiraj.Click += new System.EventHandler(this.btnKopiraj_Click);
+            // 
+            // lbBckpLocList
+            // 
+            this.lbBckpLocList.FormattingEnabled = true;
+            this.lbBckpLocList.Location = new System.Drawing.Point(390, 93);
+            this.lbBckpLocList.Name = "lbBckpLocList";
+            this.lbBckpLocList.Size = new System.Drawing.Size(277, 329);
+            this.lbBckpLocList.TabIndex = 14;
+            this.lbBckpLocList.SelectedIndexChanged += new System.EventHandler(this.bckpLocList_SelectedIndexChanged);
+            // 
+            // removeBckpLocBtn
+            // 
+            this.removeBckpLocBtn.Location = new System.Drawing.Point(673, 93);
+            this.removeBckpLocBtn.Name = "removeBckpLocBtn";
+            this.removeBckpLocBtn.Size = new System.Drawing.Size(75, 23);
+            this.removeBckpLocBtn.TabIndex = 15;
+            this.removeBckpLocBtn.Text = "Makni";
+            this.removeBckpLocBtn.UseVisualStyleBackColor = true;
+            this.removeBckpLocBtn.Click += new System.EventHandler(this.removeBckpLocBtn_Click);
+            // 
+            // addBckpLocBtn
+            // 
+            this.addBckpLocBtn.Location = new System.Drawing.Point(673, 43);
+            this.addBckpLocBtn.Name = "addBckpLocBtn";
+            this.addBckpLocBtn.Size = new System.Drawing.Size(75, 23);
+            this.addBckpLocBtn.TabIndex = 16;
+            this.addBckpLocBtn.Text = "Dodaj";
+            this.addBckpLocBtn.UseVisualStyleBackColor = true;
+            this.addBckpLocBtn.Click += new System.EventHandler(this.addBckpLocBtn_Click);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(387, 70);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(92, 13);
+            this.label4.TabIndex = 17;
+            this.label4.Text = "Lokacije za kopije";
+            // 
+            // OpenFolder1
+            // 
+            this.OpenFolder1.Location = new System.Drawing.Point(298, 399);
+            this.OpenFolder1.Name = "OpenFolder1";
+            this.OpenFolder1.Size = new System.Drawing.Size(75, 23);
+            this.OpenFolder1.TabIndex = 18;
+            this.OpenFolder1.Text = "Otvori";
+            this.OpenFolder1.UseVisualStyleBackColor = true;
+            this.OpenFolder1.Click += new System.EventHandler(this.OpenFolder1_Click);
+            // 
+            // OpenFolder2
+            // 
+            this.OpenFolder2.Location = new System.Drawing.Point(673, 399);
+            this.OpenFolder2.Name = "OpenFolder2";
+            this.OpenFolder2.Size = new System.Drawing.Size(75, 23);
+            this.OpenFolder2.TabIndex = 19;
+            this.OpenFolder2.Text = "Otvori";
+            this.OpenFolder2.UseVisualStyleBackColor = true;
+            this.OpenFolder2.Click += new System.EventHandler(this.OpenFolder2_Click);
             // 
             // FolderBackup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(398, 557);
+            this.ClientSize = new System.Drawing.Size(756, 580);
+            this.Controls.Add(this.OpenFolder2);
+            this.Controls.Add(this.OpenFolder1);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.addBckpLocBtn);
+            this.Controls.Add(this.removeBckpLocBtn);
+            this.Controls.Add(this.lbBckpLocList);
             this.Controls.Add(this.btnKopiraj);
             this.Controls.Add(this.btnSettings);
             this.Controls.Add(this.label3);
@@ -193,6 +263,12 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox tbFolderPath;
         private System.Windows.Forms.Button btnKopiraj;
+        private System.Windows.Forms.ListBox lbBckpLocList;
+        private System.Windows.Forms.Button removeBckpLocBtn;
+        private System.Windows.Forms.Button addBckpLocBtn;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Button OpenFolder1;
+        private System.Windows.Forms.Button OpenFolder2;
     }
 }
 

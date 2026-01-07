@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -14,17 +15,31 @@ namespace FolderBackuper
         public bool StopBackuper { get; set; } = false;
         public void Backup() { 
         var model=AppTelDataModelFileMngr.ReadAllAppSettings();
+
             if (model.SaveOnStartup)
             {
                 var folders = model.FoldersToBackup;
-                if (model.BackupsPath == null && !Directory.Exists(model.BackupsPath)) { return; }
+                var backupFolders = model.BackupLocations;
+                if (folders==null || backupFolders==null)
+                {
+                    return;
+                    
+                }
 
                 foreach (var folder in folders)
                 {
                     if (folder != null && Directory.Exists(folder))
                     {
+                        foreach (var backupLoc in backupFolders)
+                        {
 
-                        FolderFunctionHelper.CopyFolderToBackup(folder, model.BackupsPath, !model.SaveSeperate);
+                            var backupFoldPth = backupLoc.BackupFolderPth;
+                            if (backupFoldPth != null && Directory.Exists(backupFoldPth)){
+
+
+                                FolderFunctionHelper.CopyFolderToBackup(folder, backupFoldPth, !model.SaveSeperate);
+                            }
+                        }
 
                     }
                 }
@@ -48,6 +63,7 @@ namespace FolderBackuper
         public void PerformImmediateBackup(AppTelDataModel model)
         {
             var folders = model.FoldersToBackup;
+            var backupFolders = model.BackupLocations;
             if (string.IsNullOrWhiteSpace(model.BackupsPath) || !Directory.Exists(model.BackupsPath))
             {
                 Console.WriteLine("Invalid backup path.");
@@ -65,6 +81,25 @@ namespace FolderBackuper
             AppTelDataModelFileMngr.SaveNewAppSettings(model);
         }
 
+        public void PerformBackup(AppTelDataModel model)
+        {
+            var folders = model.FoldersToBackup;
+            var backupFolders = model.BackupLocations;
+
+            foreach (var folder in folders)
+            {
+                if (!string.IsNullOrWhiteSpace(folder) && Directory.Exists(folder))
+                {
+                    foreach (var backupFold in backupFolders)
+                    {
+                        FolderFunctionHelper.CopyFolderToBackup(folder,backupFold.BackupFolderPth, !model.SaveSeperate);
+                    }
+                }
+            }
+
+        }
+
+
         public async Task BackupInterval(AppTelDataModel model)
         {
             while (!StopBackuper)
@@ -79,7 +114,7 @@ namespace FolderBackuper
                 if (DateTime.Now >= nextBackup)
                 {
                     Console.WriteLine("Performing scheduled backup...");
-                    CopyFolders(model);
+                    PerformBackup(model);
                     model.LastBackup = DateTime.Now; // Update last backup time
                     AppTelDataModelFileMngr.SaveNewAppSettings(model);
                 }
@@ -108,5 +143,23 @@ namespace FolderBackuper
         }
 
 
+         public static void OpenFolder(string folderPath)
+    {
+        if (Directory.Exists(folderPath))
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = folderPath,
+                UseShellExecute = true 
+            });
+        }
+        else
+        {
+          
+            Console.WriteLine("Folder not found.");
+        }
     }
+
+
+}
 }

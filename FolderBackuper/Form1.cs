@@ -1,9 +1,11 @@
-﻿using System;
+﻿using FolderBackuper.Classes;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -28,7 +30,7 @@ namespace FolderBackuper
             AppTelDataModel md=AppTelDataModelFileMngr.ReadAllAppSettings();
             this.StartPosition = FormStartPosition.CenterScreen;
             if (md == null) { md = new AppTelDataModel(); }
-            tbBackupsPath.Text = md.BackupsPath;
+          
             if (md.FoldersToBackup != null)
             {
                 foreach (string fp in md.FoldersToBackup)
@@ -36,7 +38,17 @@ namespace FolderBackuper
                     lbFoldersList.Items.Add(fp);
                 }
             }
+            
+            if(md.BackupLocations != null)
+            {
+               foreach(BackupFolder item in md.BackupLocations)
+                {
 
+                    lbBckpLocList.Items.Add(item.BackupFolderPth);
+                    Console.WriteLine("addint item:");
+                }
+            }
+           
 
 
         }
@@ -64,7 +76,7 @@ namespace FolderBackuper
 
         private void Exit_Click(object sender, EventArgs e)
         {
-            trayIcon.Visible = false; 
+            trayIcon.Visible = true; 
             Application.Exit();
         }
 
@@ -151,7 +163,14 @@ namespace FolderBackuper
 
                 AppTelDataModel model = AppTelDataModelFileMngr.ReadAllAppSettings();
                 if (model == null) { model = new AppTelDataModel(); }
-                model.BackupsPath = tbBackupsPath.Text;
+             
+               BackupFolder folder = new BackupFolder();
+                if (model.BackupLocations == null)
+                {
+                    model.BackupLocations = new List<BackupFolder>();
+                }
+                folder.BackupFolderPth=tbBackupsPath.Text;
+              
                 AppTelDataModelFileMngr.SaveNewAppSettings(model);
 
             }
@@ -188,7 +207,90 @@ namespace FolderBackuper
         private void btnKopiraj_Click(object sender, EventArgs e)
         {
             Backuper bc=new Backuper();
-            bc.PerformImmediateBackup(AppTelDataModelFileMngr.ReadAllAppSettings());
+            bc.PerformBackup(AppTelDataModelFileMngr.ReadAllAppSettings());
+
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void addBckpLocBtn_Click(object sender, EventArgs e)
+        {
+  
+            var folderPath=   tbBackupsPath.Text;
+            BackupFolder folder=new BackupFolder();
+            folder.BackupFolderPth= folderPath;
+
+            if (!lbBckpLocList.Items.Contains(folderPath))
+            {
+                AppTelDataModel model = AppTelDataModelFileMngr.ReadAllAppSettings();
+                lbBckpLocList.Items.Add(folderPath);
+                model.BackupLocations.Add(folder);
+                AppTelDataModelFileMngr.SaveNewAppSettings(model);
+
+
+
+            }
+          
+
+
+
+        }
+
+        private void bckpLocList_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void removeBckpLocBtn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (lbBckpLocList.SelectedIndex == -1) { return; }
+
+                string backupPth = lbBckpLocList.Items[lbBckpLocList.SelectedIndex].ToString();
+                int index = lbBckpLocList.SelectedIndex;
+
+
+                AppTelDataModel md = AppTelDataModelFileMngr.ReadAllAppSettings();
+                md.BackupLocations.RemoveAt(index);
+
+
+                lbBckpLocList.Items.RemoveAt(index);
+                AppTelDataModelFileMngr.SaveNewAppSettings(md);
+
+            }catch(Exception exception) { 
+            }
+        }
+
+        private void OpenFolder1_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var value = lbFoldersList.SelectedItem.ToString();
+                if (value != null) { Backuper.OpenFolder(value); }
+            }catch(Exception E) { }
+          
+        }
+
+        private void OpenFolder2_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var value = lbBckpLocList.SelectedItem.ToString();
+                if (value != null) { Backuper.OpenFolder(value); }
+            }
+            catch (Exception E) { }
+
+        }
+    
+    
+    
+       
     }
+
+
+    
 }

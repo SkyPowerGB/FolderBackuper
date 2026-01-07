@@ -1,13 +1,18 @@
-﻿using System;
+﻿using FolderBackuper.Classes;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace FolderBackuper
 {
     public class AppTelDataModel
     {
+
+        public List<BackupFolder> BackupLocations { get; set; }
+
         public List<string> FoldersToBackup { get; set; }
 
         public DateTime LastBackup { get; set; }

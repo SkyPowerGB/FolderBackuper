@@ -13,13 +13,11 @@ namespace FolderBackuper
     {
         private static string appDataFilename = "settings.json";
         private static string projectPath=AppDomain.CurrentDomain.BaseDirectory;
-        private static string dirName = "data";
+        private static string dirName = "FolderBackuperData";
         private static string appDataPath=Path.Combine(projectPath, dirName);
         private static string appDataFilePath=Path.Combine(appDataPath, appDataFilename);
 
 
-        private NotifyIcon trayIcon;
-        private ContextMenuStrip trayMenu;
 
         public static void SaveNewAppSettings(AppTelDataModel model) {
             if (!Directory.Exists(appDataPath)) { Directory.CreateDirectory(appDataPath); }
